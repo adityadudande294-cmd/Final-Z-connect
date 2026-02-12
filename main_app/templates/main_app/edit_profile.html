@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <style>
+        body { background: #0a1f44; font-family: sans-serif; display: flex; justify-content: center; padding: 50px; }
+        .form-box { background: white; padding: 30px; border-radius: 10px; width: 500px; border-top: 5px solid #FFD700; }
+        h2 { text-align: center; color: #0a1f44; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #0a1f44; color: #FFD700; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        label { font-weight: bold; font-size: 0.9rem; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>✏️ Edit Your Profile</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <label>{{ field.label }}</label>
+                {{ field }}
+            {% endfor %}
+            
+            <button type="submit">Save Changes</button>
+        </form>
+        <a href="/" class="back-link">Cancel</a>
+    </div>
+</body>
+</html>

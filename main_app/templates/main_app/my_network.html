@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Network | Z-Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0a1f44; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; padding: 30px; }
+        .container { width: 100%; max-width: 800px; }
+        
+        .section-title { color: #FFD700; margin-bottom: 15px; border-bottom: 1px solid #ffffff33; padding-bottom: 10px; }
+        
+        /* Request Card */
+        .req-card { background: white; padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .user-info { font-weight: bold; color: #0a1f44; }
+        .user-meta { font-size: 0.8rem; color: #666; font-weight: normal; }
+        
+        .btn { padding: 8px 20px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: bold; cursor: pointer; border: none; }
+        .btn-accept { background: #0a1f44; color: #FFD700; margin-left: 10px; }
+        .btn-reject { background: #ddd; color: #333; }
+        .btn-view { background: #eee; color: #333; margin-left: 10px; }
+
+        .empty-msg { color: white; text-align: center; font-style: italic; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'home' %}" style="color:white; text-decoration:none;">&larr; Back to Dashboard</a>
+        
+        <h3 class="section-title">📩 Invitation Requests</h3>
+        {% for req in received_requests %}
+            <div class="req-card">
+                <div class="user-info">
+                    {{ req.sender.username }} 
+                    <div class="user-meta">wants to connect with you.</div>
+                </div>
+                <div>
+                    <a href="{% url 'manage_request' req.id 'reject' %}" class="btn btn-reject">Ignore</a>
+                    <a href="{% url 'manage_request' req.id 'accept' %}" class="btn btn-accept">Accept</a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="empty-msg">No pending requests.</p>
+        {% endfor %}
+
+        <h3 class="section-title" style="margin-top: 40px;">🤝 My Connections</h3>
+        {% for conn in my_connections %}
+            <div class="req-card">
+                <div class="user-info">
+                    {% if conn.sender == request.user %}
+                        {{ conn.receiver.username }}
+                    {% else %}
+                        {{ conn.sender.username }}
+                    {% endif %}
+                    <div class="user-meta">Connected</div>
+                </div>
+                <button class="btn btn-view">Message</button>
+            </div>
+        {% empty %}
+            <p class="empty-msg">You haven't connected with anyone yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

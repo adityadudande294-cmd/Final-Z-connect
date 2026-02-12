@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alumni Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0a1f44; color: #333; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; width: 500px; padding: 30px; border-radius: 10px; border-top: 5px solid #FFD700; }
+        h2 { text-align: center; color: #0a1f44; }
+        label { font-weight: bold; font-size: 0.9rem; margin-top: 10px; display: block; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-top: 5px; }
+        .btn-submit { width: 100%; padding: 12px; background: #0a1f44; color: #FFD700; border: none; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        .error { color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎓 Student Register</h2>
+        
+        {% if u_form.errors or p_form.errors %}
+            <div class="error">
+                <strong>Error:</strong> {{ u_form.errors }} {{ p_form.errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <h4 style="color: #0a1f44; border-bottom: 2px solid #FFD700;">1. Login Details</h4>
+            {{ u_form.as_p }}  <h4 style="color: #0a1f44; border-bottom: 2px solid #FFD700; margin-top: 20px;">2. Profile Details</h4>
+            {{ p_form.as_p }}
+
+            <button type="submit" class="btn-submit">Register Now</button>
+        </form>
+    </div>
+</body>
+</html>

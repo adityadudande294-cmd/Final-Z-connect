@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; width: 450px; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; border-top: 8px solid #0a1f44; }
+        .icon { font-size: 60px; color: #c5a059; margin-bottom: 20px; }
+        h2 { color: #0a1f44; margin: 10px 0; font-size: 28px; }
+        .info-row { text-align: left; padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .label { font-weight: bold; color: #555; }
+        .val { color: #0a1f44; font-weight: 600; }
+        .btn { display: inline-block; padding: 12px 30px; margin-top: 25px; background: #0a1f44; color: #c5a059; text-decoration: none; border-radius: 5px; font-weight: bold; text-transform: uppercase; }
+        .btn:hover { background: #163b75; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon"><i class="fas fa-user-graduate"></i></div>
+        <h2>{{ profile.full_name }}</h2>
+        <p style="color:#777;">Student Profile</p>
+        <br>
+        
+        <div class="info-row"><span class="label">Course:</span> <span class="val">{{ profile.course }}</span></div>
+        <div class="info-row"><span class="label">Passing Year:</span> <span class="val">{{ profile.passing_year }}</span></div>
+        <div class="info-row"><span class="label">Interest:</span> <span class="val">{{ profile.interested_job_field }}</span></div>
+        <div class="info-row"><span class="label">Skills:</span> <span class="val">{{ profile.skills }}</span></div>
+        <div class="info-row"><span class="label">Mobile:</span> <span class="val">{{ profile.mobile_number }}</span></div>
+        <div class="info-row"><span class="label">Email:</span> <span class="val">{{ profile.email }}</span></div>
+        <div class="info-row"><span class="label">LinkedIn:</span> <span class="val"><a href="{{ profile.linkedin_id }}" target="_blank">View</a></span></div>
+
+        <a href="{% url 'home' %}" class="btn">Back to Home</a>
+    </div>
+</body>
+</html>

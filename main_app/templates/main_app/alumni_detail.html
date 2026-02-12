@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ profile.full_name }} | Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #f4f7f6; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; padding: 50px; }
+        .card { background: white; padding: 40px; border-radius: 15px; width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 5px solid #0a1f44; text-align: center; }
+        .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #FFD700; margin-bottom: 20px; }
+        .name { font-size: 1.5rem; color: #0a1f44; margin: 0; font-weight: 700; }
+        .job { color: #666; font-size: 1rem; margin-bottom: 20px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-top: 20px; background: #f9f9f9; padding: 20px; border-radius: 10px; }
+        .info-item label { display: block; font-size: 0.8rem; color: #888; font-weight: bold; text-transform: uppercase; }
+        .info-item span { font-weight: 600; color: #333; }
+        .btn-back { display: inline-block; margin-top: 20px; text-decoration: none; color: #0a1f44; border: 1px solid #0a1f44; padding: 8px 20px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        {% if profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" class="avatar">
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="avatar">
+        {% endif %}
+        
+        <h2 class="name">{{ profile.full_name }}</h2>
+        <div class="job">{{ profile.current_job_title }} at {{ profile.current_job_company }}</div>
+        
+        <div class="info-grid">
+            <div class="info-item"><label>Stream</label><span>{{ profile.stream }}</span></div>
+            <div class="info-item"><label>Batch</label><span>{{ profile.passing_year }}</span></div>
+            <div class="info-item"><label>Experience</label><span>{{ profile.year_of_experience }} Years</span></div>
+            <div class="info-item"><label>Package</label><span>{{ profile.salary_package }}</span></div>
+            <div class="info-item"><label>ZPRN</label><span>{{ profile.zprn }}</span></div>
+            <div class="info-item"><label>Mobile</label><span>{{ profile.mobile_number }}</span></div>
+        </div>
+
+        <p style="text-align: left; margin-top: 20px; color: #555;">{{ profile.about }}</p>
+        
+        <a href="/" class="btn-back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

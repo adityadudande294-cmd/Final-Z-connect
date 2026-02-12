@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Z-Connect</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root { --royal-blue: #0a1f44; --gold: #FFD700; --glass: rgba(255, 255, 255, 0.95); }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background-color: var(--royal-blue); color: #333; overflow-x: hidden; }
+        
+        /* --- PARTICLES BACKGROUND --- */
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; background: linear-gradient(to bottom, #051025, #0a1f44); }
+
+        /* --- NAVBAR --- */
+        .navbar { 
+            background: rgba(10, 31, 68, 0.95); padding: 10px 40px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            color: white; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+        .logo span { color: var(--gold); }
+        .nav-user { display: flex; align-items: center; gap: 15px; }
+        .nav-user img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+        .btn-logout { font-size: 0.9rem; color: #ff6b6b; text-decoration: none; font-weight: 500; }
+
+        /* --- LAYOUT GRID --- */
+        .main-container {
+            max-width: 1200px; margin: 20px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 25% 50% 25%; gap: 20px;
+            align-items: start;
+        }
+
+        /* --- LEFT: PROFILE CARD --- */
+        .profile-card {
+            background: var(--glass); border-radius: 10px; overflow: hidden;
+            text-align: center; border-top: 4px solid var(--gold);
+        }
+        .cover-photo { height: 60px; background: linear-gradient(45deg, var(--royal-blue), #163b75); }
+        .profile-pic {
+            width: 90px; height: 90px; border-radius: 50%; border: 4px solid white;
+            margin: -45px auto 10px; object-fit: cover; background: white;
+        }
+        .user-info { padding: 0 15px 20px; }
+        .user-info h3 { margin: 0; font-size: 1.1rem; color: var(--royal-blue); }
+        .user-info p { color: #666; font-size: 0.85rem; margin: 5px 0 15px; }
+        
+        .btn-edit { 
+            display: block; width: 80%; margin: 0 auto 15px; padding: 8px; 
+            background: transparent; border: 1px solid var(--royal-blue); 
+            color: var(--royal-blue); border-radius: 20px; text-decoration: none; font-size: 0.85rem; transition: 0.3s;
+        }
+        .btn-edit:hover { background: var(--royal-blue); color: white; }
+
+        /* Network Link Hover Effect */
+        .network-link { text-decoration: none; display: block; }
+        .network-box { padding: 15px; border-top: 1px solid #eee; margin-top: 10px; transition: 0.3s; cursor: pointer; }
+        .network-box:hover { background: #f0f4ff; }
+
+        /* --- CENTER: FEED --- */
+        .filter-section { background: var(--glass); padding: 15px; border-radius: 10px; display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-select { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; outline: none; }
+        .btn-filter { background: var(--royal-blue); color: var(--gold); border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        .feed-card {
+            background: var(--glass); border-radius: 10px; padding: 20px; margin-bottom: 20px;
+            display: flex; gap: 15px; position: relative; transition: 0.3s;
+        }
+        .feed-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .feed-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #eee; }
+        .feed-content { flex: 1; }
+        .feed-name { font-weight: 700; color: var(--royal-blue); margin-bottom: 2px; }
+        .feed-role { font-size: 0.85rem; color: #555; margin-bottom: 8px; }
+        .feed-badges { font-size: 0.75rem; color: #777; margin-bottom: 10px; display: flex; gap: 10px; }
+        .feed-badges i { color: var(--gold); }
+        
+        .btn-connect-feed {
+            background: transparent; border: 1px solid var(--royal-blue); color: var(--royal-blue);
+            padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; text-decoration: none; display: inline-block;
+        }
+        .btn-connect-feed:hover { background: var(--royal-blue); color: white; }
+
+        /* --- RIGHT: NOTIFICATIONS --- */
+        .right-panel { background: var(--glass); border-radius: 10px; padding: 15px; }
+        .panel-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 15px; color: #333; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+        .notif-item { display: flex; gap: 10px; margin-bottom: 15px; align-items: start; font-size: 0.85rem; }
+        .notif-icon { color: var(--gold); margin-top: 2px; }
+        
+        .mentorship-ticker { 
+            background: var(--royal-blue); color: white; padding: 10px; 
+            border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; 
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        /* --- CHATBOT --- */
+        .chat-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 3px solid white; animation: bounce 2s infinite; z-index: 1001; }
+        .alert-box { position: fixed; top: 80px; right: 20px; background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        @media (max-width: 900px) { .main-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <nav class="navbar">
+        <div class="logo">Z-<span>CONNECT</span></div>
+        <div class="nav-user">
+            <a href="{% url 'schedule_mentorship' %}" style="color:white; text-decoration:none; font-size:0.9rem; margin-right:15px;">Mentorship</a>
+            {% if profile and profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}" alt="Profile">
+            {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User">
+            {% endif %}
+            <a href="{% url 'logout' %}" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-box" data-aos="fade-left">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="main-container">
+        
+        <div class="left-col" data-aos="fade-right">
+            <div class="profile-card">
+                <div class="cover-photo"></div>
+                
+                {% if profile %}
+                    {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" class="profile-pic">
+                    {% else %}
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-pic">
+                    {% endif %}
+                    
+                    <div class="user-info">
+                        <h3>{{ profile.full_name }}</h3>
+                        <p>{{ profile.stream }} | {{ profile.passing_year }}</p>
+                        <a href="{% url 'edit_profile' %}" class="btn-edit">Edit Profile</a>
+                    </div>
+                    
+                    <a href="{% url 'my_network' %}" class="network-link">
+                        <div class="network-box">
+                            <h4 style="margin:0; font-size:1.2rem; color:var(--royal-blue);">{{ connection_count }}</h4>
+                            <span style="font-size:0.8rem; color:#888;">My Network & Requests</span>
+                        </div>
+                    </a>
+                {% else %}
+                    <div class="user-info" style="padding-top: 20px;">
+                        <p>Loading Profile...</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="center-col">
+            
+            <div class="mentorship-ticker" data-aos="zoom-in">
+                <i class="fas fa-bullhorn" style="color: var(--gold);"></i>
+                <marquee scrollamount="8">
+                    {% if mentorship_updates %}
+                        {% for session in mentorship_updates %}
+                            <span style="margin-right: 50px;">
+                                NEW SESSION: <b>{{ session.topic }}</b> by {{ session.mentor.full_name }} on {{ session.date|date:"d M" }}
+                            </span>
+                        {% endfor %}
+                    {% else %}
+                        Welcome to Z-Connect! Connect with Alumni and grow your network.
+                    {% endif %}
+                </marquee>
+            </div>
+
+            <form method="GET" class="filter-section" data-aos="fade-down">
+                <select name="stream" class="filter-select">
+                    <option value="">Filter by Stream</option>
+                    <option value="MCA" {% if selected_stream == 'MCA' %}selected{% endif %}>MCA</option>
+                    <option value="MBA" {% if selected_stream == 'MBA' %}selected{% endif %}>MBA</option>
+                </select>
+                <input type="number" name="year" class="filter-select" placeholder="Batch (e.g. 2024)" value="{{ selected_year|default:'' }}">
+                <button type="submit" class="btn-filter">Filter</button>
+                {% if selected_stream or selected_year %}
+                    <a href="{% url 'home' %}" style="padding:10px; font-size:0.9rem; color:#555;">Clear</a>
+                {% endif %}
+            </form>
+
+            <h4 style="color:white; margin-bottom:15px; border-left:4px solid var(--gold); padding-left:10px;">Alumni Network</h4>
+            {% for alumni in alumni_list %}
+            <div class="feed-card" data-aos="fade-up">
+                {% if alumni.profile_image %}
+                    <img src="{{ alumni.profile_image.url }}" class="feed-avatar">
+                {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="feed-avatar">
+                {% endif %}
+                
+                <div class="feed-content">
+                    <div class="feed-name">{{ alumni.full_name }}</div>
+                    <div class="feed-role">{{ alumni.current_job_title }} at {{ alumni.current_job_company }}</div>
+                    <div class="feed-badges">
+                        <span><i class="fas fa-briefcase"></i> {{ alumni.year_of_experience }} Years Exp</span>
+                        <span><i class="fas fa-graduation-cap"></i> {{ alumni.passing_year }}</span>
+                    </div>
+                    
+                    {% if alumni.user %}
+                        {% if alumni.user != request.user %}
+                            <a href="{% url 'send_request' alumni.user.id %}" class="btn-connect-feed">
+                                <i class="fas fa-user-plus"></i> Connect
+                            </a>
+                        {% else %}
+                            <span style="font-size:0.8rem; color:#888;">(You)</span>
+                        {% endif %}
+                    {% endif %}
+                    <a href="{% url 'alumni_detail' alumni.pk %}" style="font-size:0.8rem; margin-left:10px; color:#555;">View</a>
+                </div>
+            </div>
+            {% empty %}
+                <p style="color:white; text-align:center; padding:20px;">No Alumni found matching filters.</p>
+            {% endfor %}
+
+            <h4 style="color:white; margin:30px 0 15px; border-left:4px solid #28a745; padding-left:10px;">Students</h4>
+            {% for student in student_list %}
+            <div class="feed-card" data-aos="fade-up">
+                {% if student.profile_image %}
+                    <img src="{{ student.profile_image.url }}" class="feed-avatar">
+                {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" class="feed-avatar">
+                {% endif %}
+                <div class="feed-content">
+                    <div class="feed-name">{{ student.full_name }}</div>
+                    <div class="feed-role">{{ student.stream }} Student</div>
+                    <div class="feed-badges"><span>Batch: {{ student.passing_year }}</span></div>
+                    <a href="{% url 'student_detail' student.pk %}" style="font-size:0.8rem; color:#555;">View Profile</a>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="right-col" data-aos="fade-left">
+            <div class="right-panel">
+                <div class="panel-title">Notifications</div>
+                
+                {% for notif in notifications %}
+                <div class="notif-item">
+                    <i class="fas fa-bell notif-icon"></i>
+                    <div>{{ notif.message }}</div>
+                </div>
+                {% empty %}
+                <div style="font-size:0.85rem; color:#777;">No new notifications.</div>
+                {% endfor %}
+            </div>
+
+            <div class="right-panel" style="margin-top: 20px; text-align: center;">
+                <div class="panel-title">ZIRI AI</div>
+                <p style="font-size:0.85rem; color:#666;">Ask ZIRI about placement stats & help.</p>
+                <button onclick="toggleChat()" style="background:var(--gold); border:none; padding:8px 15px; border-radius:5px; cursor:pointer; font-weight:bold;">Ask Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-btn" onclick="toggleChat()"><i class="fas fa-robot" style="color: var(--royal-blue); font-size: 24px;"></i></div>
+
+    <div id="chatBox" style="position: fixed; bottom: 100px; right: 30px; width: 350px; background: white; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.3); z-index: 9999; display: none; flex-direction: column; overflow: hidden; border: 2px solid var(--gold);">
+        <div style="background: var(--royal-blue); padding: 15px; color: white; display: flex; justify-content: space-between;">
+            <h3 style="margin:0; font-size:1rem;">ZIRI 🤖</h3>
+            <span onclick="toggleChat()" style="cursor:pointer;">&times;</span>
+        </div>
+        <div id="chatBody" style="height: 300px; padding: 15px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: var(--royal-blue); color: white; padding: 10px; border-radius: 10px; align-self: flex-start; max-width: 80%;">Hello! Ask me about placement stats.</div>
+        </div>
+        <div style="display: flex; border-top: 1px solid #ddd;">
+            <input type="text" id="userInput" style="flex: 1; padding: 15px; border: none; outline: none;" placeholder="Ask ZIRI..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()" style="background: white; border: none; padding: 0 20px; cursor: pointer;"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        AOS.init();
+        particlesJS("particles-js", { "particles": { "number": { "value": 80 }, "color": { "value": "#ffd700" }, "shape": { "type": "circle" }, "opacity": { "value": 0.5 }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 150, "color": "#ffd700", "opacity": 0.4, "width": 1 }, "move": { "enable": true, "speed": 2 } } });
+
+        function toggleChat() {
+            const box = document.getElementById('chatBox');
+            box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+        }
+        function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBody = document.getElementById('chatBody');
+            const text = input.value.trim();
+            if (text === "") return;
+
+            const userDiv = document.createElement('div');
+            userDiv.style.cssText = "background:var(--gold); color:var(--royal-blue); padding:10px; border-radius:10px; align-self:flex-end; max-width:80%; font-weight:bold;";
+            userDiv.innerText = text;
+            chatBody.appendChild(userDiv);
+            
+            input.value = "";
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            fetch(`/chatbot-api/?msg=${encodeURIComponent(text)}`)
+                .then(res => res.json())
+                .then(data => {
+                    const botDiv = document.createElement('div');
+                    botDiv.style.cssText = "background:var(--royal-blue); color:white; padding:10px; border-radius:10px; align-self:flex-start; max-width:80%;";
+                    botDiv.innerHTML = data.response;
+                    chatBody.appendChild(botDiv);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                });
+        }
+    </script>
+</body>
+</html>
