@@ -34,13 +34,14 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',  # Ye line sabse upar honi chahiye
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main_app',  # <--- Ye line hona BAHUT zaroori hai
+    'main_app',
 ]
 
 MIDDLEWARE = [
@@ -132,3 +133,55 @@ import os
 # Media Files (Images upload settings)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+# --- JAZZMIN SETTINGS FOR PROFESSIONAL ADMIN ---
+JAZZMIN_SETTINGS = {
+    "site_title": "Z-Connect Admin",
+    "site_header": "ZIBACAR Admin",
+    "site_brand": "Z-Connect",
+    "site_logo": "images/logo.jpg",  
+    "welcome_sign": "Welcome to ZIBACAR Z-Connect",
+    "copyright": "Zeal Education Society's ZIBACAR",
+    
+    # --- YAHAN SPECIAL BUTTON HAI (Left Sidebar Bottom) ---
+    "custom_links": {
+        "main_app": [
+            {
+                "name": "Logout & Go to Main Site", 
+                "url": "/logout/", 
+                "icon": "fas fa-power-off",
+                "permissions": ["auth.view_user"]
+            },
+        ],
+    },
+
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "main_app.StudentProfile": "fas fa-user-graduate",
+        "main_app.AlumniProfile": "fas fa-user-tie",
+        "main_app.Connection": "fas fa-network-wired",
+        "main_app.MentorshipSession": "fas fa-chalkboard-teacher",
+        "main_app.Notification": "fas fa-bell",
+    },
+    
+    "show_sidebar": True,
+    "navigation_expanded": True,
+}
+
+# Logout hone ke baad naye professional login page par bhejne ke liye
+LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'login'
+
+# Jazzmin Admin mein Logout button ko aapke views se connect karne ke liye
+JclJAZZMIN_SETTINGS = {
+    # ... aapki purani settings ...
+    
+    # Ye line logout button ko aapke views.py wale logout se connect karegi
+    "user_menu_links": [
+        {"name": "Logout", "url": "/logout/", "icon": "fas fa-sign-out-alt"},
+    ],
+}
+
+# File ke ekdum end mein ye do lines zaroor dalein
+LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'login'
